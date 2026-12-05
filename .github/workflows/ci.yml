@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build
+        run: lake build
+      - name: Axiom report and sorryAx check
+        run: lake exe axioms && git diff --exit-code AXIOMS.md
+      - name: Reject sorry and admit in sources
+        run: |
+          if grep -RIn --include='*.lean' --exclude-dir=.lake --exclude-dir=.git -E '\b(sorry|admit)\b' .; then
+            echo "sorry or admit found in a Lean source"
+            exit 1
+          fi
