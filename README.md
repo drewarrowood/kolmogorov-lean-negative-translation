@@ -15,7 +15,7 @@ lake exe axioms
 
 `lake build` compiles the library. There is no Mathlib dependency. `lake exe axioms` reruns `#print axioms` on the theorems listed in `AxiomsDump.lean`, rewrites [`AXIOMS.md`](AXIOMS.md), and fails if any declaration in the `Kolmogorov` namespace depends on `sorryAx`. `./scripts/axioms.sh` does the same. Continuous integration builds the library, checks that `AXIOMS.md` is up to date, and rejects `sorry` and `admit` in Lean sources.
 
-A one-page summary is in [`docs/index.html`](docs/index.html). `.github/workflows/pages.yml` publishes that directory when GitHub Pages is enabled with the GitHub Actions source.
+A one-page summary is in [`docs/index.html`](docs/index.html). `.github/workflows/pages.yml` publishes that directory and turns GitHub Pages on with GitHub Actions as the source if it is not already enabled.
 
 ## Main theorems
 
