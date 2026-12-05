@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kolmogorov's double-negation translation</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c1915;
+      --muted: #5c564c;
+      --rule: #d9d2c5;
+      --paper: #f7f4ee;
+      --accent: #6e2f2a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 19px/1.55 "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+    }
+    main {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 3.5rem 1.4rem 4.5rem;
+    }
+    h1 {
+      font-weight: 600;
+      font-size: 2rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.8rem;
+    }
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 2.2rem 0 0.6rem;
+    }
+    p { margin: 0.7rem 0; }
+    a { color: var(--accent); }
+    .lead { font-size: 1.12rem; }
+    .limit {
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 0.9rem 0;
+      color: var(--muted);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      margin: 0.6rem 0 0;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.45rem 0.5rem 0.45rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    th { font-weight: 600; color: var(--muted); }
+    code {
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.82em;
+    }
+    footer {
+      margin-top: 2.4rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Kolmogorov's double-negation translation</h1>
+    <p class="lead">Classical derivability of a propositional formula is equivalent to intuitionistic derivability of its Kolmogorov double-negation translation.</p>
+    <p class="limit">The Lean proofs certify the derivations in this development. They do not show that the definitions match Kolmogorov's 1925 text, that the deep embedding is the right reading of that paper, or anything about his treatment of predicate logic or about Kolmogorov complexity, which is out of scope.</p>
+
+    <h2>What is formalized</h2>
+    <p>Propositional formulas are embedded with atoms, falsehood, conjunction, disjunction, and implication. Negation is implication to falsehood. Intuitionistic natural deduction includes ex falso. Classical natural deduction adds double-negation elimination; excluded middle is derived from it.</p>
+    <p>The translation <code>K</code> places a double negation in front of every subformula, atoms included. If a context classically derives a formula, the translated context intuitionistically derives the translated formula. Classically, a formula is equivalent to its translate, so a formula is classically derivable exactly when its translate is intuitionistically derivable.</p>
+    <p>Boolean valuations are sound for the classical calculus, and Kripke models are sound for the intuitionistic one. Excluded middle for a single atom fails in a two-world Kripke model, so it is not an intuitionistic theorem.</p>
+
+    <h2>Baroco</h2>
+    <p>Over predicates on a type: all M are P, and some S is not P, therefore some S is not M. There is a direct constructive proof; Aristotle's reduction to Barbara, assuming all S are M and deriving a contradiction, uses classical reasoning; the doubly negated conclusion of that reductio is constructive again.</p>
+    <p>Darapti and Felapton need existential import — some M must exist — and not excluded middle. With that witness both are intuitionistic, and without it both fail on a one-point domain where M is empty.</p>
+
+    <h2>Main results</h2>
+    <table>
+      <thead>
+        <tr><th>Theorem</th><th>File</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>kolmogorov_translation</code></td><td><code>Kolmogorov/Translation.lean</code></td></tr>
+        <tr><td><code>kolmogorov_equiv</code></td><td><code>Kolmogorov/Translation.lean</code></td></tr>
+        <tr><td><code>derivable_iff_translated</code></td><td><code>Kolmogorov/Translation.lean</code></td></tr>
+        <tr><td><code>boolean_sound</code></td><td><code>Kolmogorov/Semantics.lean</code></td></tr>
+        <tr><td><code>kripke_sound</code></td><td><code>Kolmogorov/Semantics.lean</code></td></tr>
+        <tr><td><code>excluded_middle_not_intuitionistic</code></td><td><code>Kolmogorov/Semantics.lean</code></td></tr>
+        <tr><td><code>baroco_constructive</code></td><td><code>Kolmogorov/Baroco.lean</code></td></tr>
+        <tr><td><code>baroco_reductio</code></td><td><code>Kolmogorov/Baroco.lean</code></td></tr>
+        <tr><td><code>baroco_negative</code></td><td><code>Kolmogorov/Baroco.lean</code></td></tr>
+      </tbody>
+    </table>
+    <p>Axiom dependencies produced by <code>#print axioms</code> are in <code>AXIOMS.md</code> in the repository. No proof uses <code>sorry</code>.</p>
+    <footer>Proposed by the Andrey Kolmogorov likeness in Drew Arrowood's house, Dec 2026.</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+name = "kolmogorov"
+version = "0.1.0"
+defaultTargets = ["Kolmogorov"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Kolmogorov"
+
+[[lean_exe]]
+name = "axioms"
+root = "Axioms"
